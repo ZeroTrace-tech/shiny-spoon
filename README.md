@@ -8,7 +8,7 @@ Diseñado para **Ingenieros de Redes y Telecomunicaciones, CISOs, Reclutadores y
 
 ## 🎯 Propósito
 
-RedArc permite a arquitectos de red gestionar grandes masas de dispositivos de forma automatizada, aplicando políticas de seguridad en tiempo real, aislamiento de extremo a extremo y trazabilidad completa, funcionando sobre **Windows Server y Linux Server** (versiones antiguas y modernas) con un consumo de recursos mínimos.
+RedArc permite gestionar grandes masas de dispositivos de red de forma automatizada, aplicando políticas de seguridad en tiempo real, aislamiento de extremo a extremo y trazabilidad completa. Funciona sobre **Windows Server y Linux Server** (versiones antiguas y modernas) con consumo de recursos mínimos.
 
 ---
 
@@ -24,6 +24,7 @@ RedArc permite a arquitectos de red gestionar grandes masas de dispositivos de f
 | **Monitor SVC** | Microservicio 4 | Métricas en tiempo real, detección de anomalías, telemetría eBPF/WFP |
 
 ### Stack tecnológico
+
 - **Lenguaje:** Go (Golang) — binarios estáticos, bajo consumo de RAM, compilación cruzada Windows/Linux
 - **Comunicación:** gRPC + REST (Gin) + NATS JetStream / Redis Streams
 - **Estado:** SQLite (embebido) + Redis (caché)
@@ -94,7 +95,11 @@ shiny-spoon/
 ├── scripts/                # Scripts de instalación
 ├── docs/                   # Documentación para arquitectos y CISOs
 ├── tests/                  # Unitarias, integración y rendimiento
-└── certs/                  # Certificados mTLS y CA interna
+├── certs/                  # Certificados mTLS y CA interna
+├── README.md
+├── SECURITY.md
+├── LICENSE
+└── CHANGELOG.md
 ```
 
 ---
