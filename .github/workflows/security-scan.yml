@@ -26,5 +26,5 @@ jobs:
         uses: returntocorp/semgrep-action@v5
         with:
           config: 'p/owasp-top-ten'
-          publish: true
           fail-on-error: false
+          publish: false
