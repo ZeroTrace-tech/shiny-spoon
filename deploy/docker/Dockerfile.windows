@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1
+FROM golang:1.22-windowsservercore-ltsc2022 AS builder
+WORKDIR /app
+COPY go.mod go.sum* ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o /redarc.exe ./src/net-config-svc/cmd/net-config-svc
+
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
+WORKDIR /app
+COPY --from=builder /redarc.exe /redarc.exe
+ENTRYPOINT ["C:\\app\\redarc.exe"]

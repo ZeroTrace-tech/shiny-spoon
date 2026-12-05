@@ -1,0 +1,54 @@
+# Binarios compilados
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Binarios Go
+bin/
+out/
+vendor/
+
+# Binarios de RedArc
+redarc
+redarc.exe
+net-config-svc
+net-config-svc.exe
+gateway
+gateway.exe
+
+# Carpetas de build
+.build/
+dist/
+release/
+
+# Archivos de entorno y secretos
+.env
+*.env
+*.local
+certs/*.key
+certs/*.pem
+!certs/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+*.test
+coverage.out
+coverage.txt
+
+# Docker
+.dockerignore
+
+# Logs
+*.log

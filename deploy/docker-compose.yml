@@ -1,0 +1,69 @@
+services:
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-p", "4222"]
+    ports:
+      - "4222:4222"
+    networks:
+      - redarc-net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - redarc-net
+
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.linux
+    ports:
+      - "8080:8080"
+    environment:
+      - REDARC_ENV=production
+      - REDARC_NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
+      - redis
+    networks:
+      - redarc-net
+
+  net-config-svc:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.linux
+    environment:
+      - REDARC_ENV=production
+      - REDARC_NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
+      - redis
+    networks:
+      - redarc-net
+
+  rest-api:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.linux
+    ports:
+      - "8081:8081"
+    depends_on:
+      - gateway
+    networks:
+      - redarc-net
+
+  grpc-api:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.linux
+    ports:
+      - "50051:50051"
+    depends_on:
+      - gateway
+    networks:
+      - redarc-net
+
+networks:
+  redarc-net:
+    driver: bridge

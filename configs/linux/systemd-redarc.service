@@ -1,0 +1,19 @@
+[Unit]
+Description=RedArc DevNet + DevSecOps Core Service
+After=network.target
+
+[Service]
+Type=simple
+User=redarc
+Group=redarc
+EnvironmentFile=/etc/redarc/redarc.env
+ExecStart=/usr/local/bin/redarc
+Restart=always
+RestartSec=3
+WorkingDirectory=/var/lib/redarc
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/redarc /var/log/redarc
+
+[Install]
+WantedBy=multi-user.target
